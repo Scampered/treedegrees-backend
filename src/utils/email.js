@@ -8,7 +8,7 @@ const FROM_NAME    = 'TreeDegrees';
 const BASE_URL     = () => process.env.FRONTEND_URL || 'https://treedegrees.vercel.app';
 
 async function sendBrevo(toEmail, subject, html, text = '') {
-  const apiKey = process.env.BREVO_API_KEY;
+  const apiKey = process.env.BREVO_API_KEY?.trim().replace(/^['"]|['"]$/g, '');
   if (!apiKey) {
     console.warn('⚠️  BREVO_API_KEY not set — email disabled');
     return false;
