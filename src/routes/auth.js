@@ -232,19 +232,6 @@ router.post('/resend-verification', requireAuth, async (req, res) => {
   }
 });
 
-// ── POST /api/auth/verify-email (legacy — mark verified from token in body) ───
-router.post('/verify-email', requireAuth, async (req, res) => {
-  try {
-    await pool.query(
-      'UPDATE users SET email_verified = true WHERE id = $1',
-      [req.user.id]
-    );
-    res.json({ message: 'Email verified' });
-  } catch (err) {
-    res.status(500).json({ error: 'Server error' });
-  }
-});
-
 // ── DELETE /api/auth/account ──────────────────────────────────────────────────
 router.delete('/account', requireAuth, async (req, res) => {
   try {
