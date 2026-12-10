@@ -24,6 +24,8 @@ import notificationsRoutes from './routes/notifications.js';
 import marketRoutes       from './routes/market.js';
 import profileRoutes      from './routes/profile.js';
 import momentsRoutes      from './routes/moments.js';
+import gamesRoutes        from './routes/games.js';
+import pushRoutes         from './routes/push.js';
 import { requireAuth }    from './middleware/auth.js';
 import { verifyToken }    from './utils/auth.js';
 import { startArrivedPoller } from './utils/arrivedPoller.js';
@@ -151,6 +153,8 @@ app.use('/api/notifications',  apiLimiter,   notificationsRoutes);
 app.use('/api/market',         apiLimiter,   marketRoutes);
 app.use('/api/profile',        apiLimiter,   profileRoutes);
 app.use('/api/moments',        apiLimiter,   momentsRoutes);
+app.use('/api/games',          apiLimiter,   gamesRoutes);
+app.use('/api/push',           apiLimiter,   pushRoutes);
 
 // ── 404 ───────────────────────────────────────────────────────────────────────
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }));

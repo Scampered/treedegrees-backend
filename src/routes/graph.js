@@ -91,7 +91,7 @@ router.get('/map', requireAuth, async (req, res) => {
     // 6. Fetch user data for all relevant nodes
     const { rows: users } = await pool.query(
       `SELECT u.id, u.full_name, u.nickname, u.city, u.country, u.latitude, u.longitude,
-              u.is_public, u.location_privacy, u.daily_note, u.daily_mood, u.daily_mood_updated_at,
+              u.is_public, u.location_privacy, u.daily_note, u.daily_note_updated_at, u.daily_mood, u.daily_mood_updated_at,
               COALESCE(u.seeds, 0) AS seeds, j.role AS job_role
        FROM users u
        LEFT JOIN jobs j ON j.user_id = u.id AND j.active = true
