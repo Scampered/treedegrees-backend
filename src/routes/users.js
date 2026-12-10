@@ -205,7 +205,7 @@ router.post('/:id/like-note', requireAuth, async (req, res) => {
   const targetId = req.params.id
   if (targetId === req.user.id) return res.status(400).json({ error: 'Cannot like your own note' })
   // Validate emoji — must be 1-2 chars (emoji) not plain text
-  const emojiRegex = /^(\p{Emoji}|\p{Emoji_Presentation}){1,2}$/u
+  const emojiRegex = /^(?:[\p{Emoji}\p{Emoji_Presentation}]\uFE0F?){1,2}$/u
   if (!emoji || !emojiRegex.test(emoji.trim())) {
     return res.status(400).json({ error: 'Invalid emoji' })
   }

@@ -30,6 +30,7 @@ import { requireAuth }    from './middleware/auth.js';
 import { verifyToken }    from './utils/auth.js';
 import { startArrivedPoller } from './utils/arrivedPoller.js';
 import { startJobPollers }    from './utils/jobPollers.js';
+import { ensureSchema }       from './db/ensureSchema.js';
 
 dotenv.config();
 
@@ -68,6 +69,9 @@ app.use(helmet());
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, max: 10,
+  // Only limit login/signup-style requests. GET /api/auth/me runs on every page
+  // load, and counting it here locked people out of logging in.
+  skip: (req) => req.method === 'GET',
   message: { error: 'Too many requests, please try again later' },
   standardHeaders: true, legacyHeaders: false,
 });
@@ -164,6 +168,8 @@ app.use((err, req, res, next) => {
   console.error('Unhandled error:', err.message);
   res.status(err.status || 500).json({ error: err.message || 'Internal server error' });
 });
+
+await ensureSchema();
 
 app.listen(PORT, () => {
   console.log(`🌳 TreeDegrees API running on port ${PORT}`);
